@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/bootstrap.css">
+    <script src="../js/jquery-3.7.1.min.js"></script>
+    <script src="../js/bootstrap.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row justify-content-center align-items-center g-2">
+            <div class="col-12 border border-1">
+                <img src="../img/banner1.jpg" alt="" srcset="" class="w-100">
+            </div>
+
+        </div>
+        <div class="row justify-content-center align-items-center g-2">
+            <div class="col-12 border border-1">
+                <ul class="nav justify-content-left">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" aria-current="page">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <!-- data-bs-toggle="modal": Bootstrap gắn cho nó chức năng mở modal. -->
+                        <!-- data-bs-target="#modalId": Chỉ định ID của modal cần mở. -->
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#modalId">Thanh toán</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" aria-current="page">Liên hệ</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+        <div class="row justify-content-center align-items-center g-2">
+            <div class="col-12 border border-1">
+                <h3 class="text-center">DANH SÁCH KHÁCH THUÊ SÁCH</h3>
+                <div class="table-responsive">
+                    <table class="table table-primary" id="tblds">
+                        <tr>
+                            <th scope="col">STT</th>
+                            <th scope="col">Họ tên</th>
+                            <th scope="col">Ngày mượn</th>
+                            <th scope="col">Ngày trả</th>
+                            <th scope="col">Số ngày</th>
+                            <th scope="col">Thể loại</th>
+                            <th scope="col">Số lượng</th>
+                            <th scope="col">Đơn giá</th>
+                            <th scope="col">Thành tiền</th>
+                        </tr>
+                    </table>
+                </div>
+
+
+            </div>
+
+        </div>
+        <div class="row justify-content-center align-items-center g-2">
+            <div class="col-12 border border-1">MSSV - Ho ten - Lop - So may</div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <!--  Modal trigger button  -->
+    <!-- <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#modalId">
+        Launch
+    </button> -->
+
+    <!-- Modal Body-->
+    <div class="modal fade" id="modalId" tabindex="-1" role="dialog" aria-labelledby="modalTitleId" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitleId">
+                        THÔNG TIN THUÊ
+                    </h5>
+                    <span id="thongbao"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="container-fluid">
+                        <div class="container">
+                            <form>
+                                <div class="mb-3 row">
+                                    <label class="col-4 col-form-label">Họ tên người mượn</label>
+                                    <div class="col-8">
+                                        <input type="text" class="form-control" id="txtht" onblur="ktraten();" />
+                                        <span id="err1" class="text-danger">(*)</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row">
+                                    <label class="col-4 col-form-label">Ngày thuê</label>
+                                    <div class="col-8">
+                                        <input type="date" class="form-control" id="txtnt" onblur="ktrangaythue();" />
+                                        <span id="err3" class="text-danger">(*)</span>
+                                        <small class="text-danger" id="err_nt"></small>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row">
+                                    <label class="col-4 col-form-label">Ngày trả</label>
+                                    <div class="col-8">
+                                        <input type="date" class="form-control" id="txtnr" onblur="ktrangaytra();" />
+                                        <span id="err4" class="text-danger">(*)</span>
+                                        <small class="text-danger" id="err_nr"></small>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row">
+                                    <label class="col-4 col-form-label">Số ngày</label>
+                                    <div class="col-8">
+                                        <input type="text" class="form-control" id="txtsn" readonly/>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row">
+                                    <label class="col-4 col-form-label">Mã sách</label>
+                                    <div class="col-8">
+                                        <input type="text" class="form-control" id="txtms" />
+                                        <span id="err5" class="text-danger">(*)</span>
+                                        <small class="text-danger" id="err_ms"></small>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row">
+                                    <label class="col-4 col-form-label">Tên sách</label>
+                                    <div class="col-8">
+                                        <input type="text" class="form-control" id="txtts" />
+                                        <span id="err6" class="text-danger">(*)</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row">
+                                    <label class="col-4 col-form-label">Thể loại</label>
+                                    <div class="col-6">
+                                        <div class="mb-3">
+
+                                            <select class="form-select" name="" id="ltstl" onchange="Chonkh()">
+                                           
+                                                <option value="Thiếu nhi">Thiếu nhi</option>
+                                                <option value="Trinh thám">Trinh thám</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class=" mb-3 row">
+                                    <label class="col-4 col-form-label"></label>
+                                    <div class="col-4 d-grid ">
+                                        <label>Số lượng</label>
+                                        <input type="number" class="form-control" id="txtsl" min="1" value="1">
+                                    </div>
+
+                                    <div class="col-4 d-grid ">
+                                        <label>Giá thuê</label>
+                                        <select id="lstgia" class="form-select">
+                                            <option value="1000">1 nghìn</option>
+                                            <option value="2000">2 nghìn</option>
+                                            <option value="5000">5 nghìn</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row">
+                                    <label class="col-4 col-form-label">Thành tiền</label>
+                                    <div class="col-8">
+                                        <input type="text" class="form-control" id="txttt" readonly/>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row">
+                                    <div class="col-6 d-grid w-50">
+                                        <button type="button" class="btn btn-success" onclick="Luu()" data-bs-dismiss="modal">
+                                            Thanh toán
+                                        </button>
+
+
+                                    </div>
+
+                                    <div class="col-6 d-grid w-50">
+                                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                                            Hủy
+                                        </button>
+
+
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <span>MÃ: 23650871 - Họ tên: Nguyễn Quốc Đạt</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        //Nguyen Thi Hue
+        function ktraten() {
+            var ht = document.getElementById("txtht").value.trim();
+            var ten = /^[A-Z][a-z]+(\s[A-Z][a-z]+)+$/;
+            if (ten.test(ht)) {
+                document.getElementById("err1").innerHTML = "(*)";
+                return true;
+            } else {
+                document.getElementById("err1").innerHTML = "Phải nhập đúng mẫu: Nguyen Thi Hue";
+                return false;
+            }
+        }
+
+        function ktrangaythue() {
+            var nt = document.getElementById("txtnt").value;
+            var nr = document.getElementById("txtnr").value;
+            var err_nt = document.getElementById("err_nt");
+
+            if (nt === "") {
+                err_nt.innerHTML = "Vui lòng chọn ngày thuê!";
+                return false;
+            } else {
+                err_nt.innerHTML = "";
+                return true;
+            }
+        }
+
+        // --- Kiểm tra ngày trả và tính số ngày ---
+        function ktrangaytra() {
+            var nt = document.getElementById("txtnt").value;
+            var nr = document.getElementById("txtnr").value;
+            var err_nr = document.getElementById("err_nr");
+            var sn = document.getElementById("txtsn");
+
+            if (nr === "") {
+                err_nr.innerHTML = "Vui lòng chọn ngày trả!";
+                sn.value = "";
+                return false;
+            }
+
+            if (nt === "") {
+                err_nr.innerHTML = "Bạn phải nhập ngày thuê trước!";
+                sn.value = "";
+                return false;
+            }
+
+            var d_nt = new Date(nt);
+            var d_nr = new Date(nr);
+
+            if (d_nr < d_nt) {
+                err_nr.innerHTML = "Ngày trả phải sau hoặc bằng ngày thuê!";
+                sn.value = "";
+                return false;
+            } else {
+                var songay = Math.ceil((d_nr - d_nt) / (1000 * 60 * 60 * 24)); // chênh lệch ngày
+                if (songay === 0) songay = 1; // thuê trong ngày vẫn tính 1 ngày
+                sn.value = songay;
+                err_nr.innerHTML = "";
+                return true;
+            }
+        }
+
+
+        function ktramasach() {
+            var ms = document.getElementById("txtms").value.trim();
+            var err_ms = document.getElementById("err_ms");
+            var theloaiSelect = document.getElementById("ltstl");
+
+            // Biểu thức chính quy: 2 chữ TN hoặc TT + 4 số
+            var pattern = /^(TN|TT)\d{4}$/;
+
+            if (!pattern.test(ms)) {
+                err_ms.innerHTML = "Mã sách phải có dạng: TNxxxx hoặc TTxxxx (x là số)";
+                return false;
+            } else {
+                err_ms.innerHTML = "";
+
+                // Xác định thể loại dựa vào 2 ký tự đầu
+                var prefix = ms.substring(0, 2);
+                if (prefix === "TN") {
+                    theloaiSelect.value = "Thiếu nhi";
+                } else if (prefix === "TT") {
+                    theloaiSelect.value = "Trinh thám";
+                }
+
+                return true;
+            }
+        }
+
+        // Gắn sự kiện kiểm tra khi người dùng rời ô nhập
+        document.getElementById("txtms").addEventListener("blur", ktramasach);
+
+
+        function tinhThanhTien() {
+            var songay = parseInt(document.getElementById("txtsn").value) || 0;
+            var soluong = parseInt(document.getElementById("txtsl").value) || 0;
+            var dongia = parseInt(document.getElementById("lstgia").value) || 0;
+
+            var thanhtien = songay * soluong * dongia;
+
+            document.getElementById("txttt").value = thanhtien.toLocaleString('vi-VN');
+        }
+
+        //  gắn sự kiện tự động tính 
+        document.getElementById("txtsn").addEventListener("input", tinhThanhTien);
+        document.getElementById("txtsl").addEventListener("input", tinhThanhTien);
+        document.getElementById("lstgia").addEventListener("change", tinhThanhTien);
+
+        //  cập nhật khi người dùng chọn ngày ---
+        document.getElementById("txtnr").addEventListener("change", function() {
+            if (ktrangaytra()) tinhThanhTien();
+        });
+
+
+        var i = 1; // STT
+
+        function Luu() {
+            // kiểm tra các thông tin bắt buộc 
+            if (!ktraten() || !ktrangaythue() || !ktrangaytra() || !ktramasach()) {
+                document.getElementById("thongbao").innerHTML = "Nhập đầy đủ và đúng thông tin trước khi thanh toán!";
+                return false;
+            }
+
+            //  lấy giá trị từ form 
+            var ht, nt, nr, sn, tl, sl, dg, tt;
+
+            ht = document.getElementById("txtht").value;
+            nt = document.getElementById("txtnt").value;
+            nr = document.getElementById("txtnr").value;
+            sn = document.getElementById("txtsn").value;
+            tl = document.getElementById("ltstl").value;
+            sl = document.getElementById("txtsl").value;
+            dg = document.getElementById("lstgia").value;
+            tt = document.getElementById("txttt").value;
+
+            //  kiểm tra rỗng 
+            if (ht == "" || nt == "" || nr == "" || sn == "" || sl == "" || dg == "" || tt == "") {
+                document.getElementById("thongbao").innerHTML = "Vui lòng nhập đầy đủ thông tin!";
+                return false;
+            } else {
+                document.getElementById("thongbao").innerHTML = "";
+            }
+
+            //  Thêm dữ liệu vào bảng 
+            var tbl = document.getElementById("tblds");
+            var row = tbl.insertRow(-1); // thêm vào cuối bảng (thay vì vị trí i)
+
+            var cot1 = row.insertCell(0);
+            var cot2 = row.insertCell(1);
+            var cot3 = row.insertCell(2);
+            var cot4 = row.insertCell(3);
+            var cot5 = row.insertCell(4);
+            var cot6 = row.insertCell(5);
+            var cot7 = row.insertCell(6);
+            var cot8 = row.insertCell(7);
+            var cot9 = row.insertCell(8);
+
+            cot1.innerHTML = i;
+            cot2.innerHTML = ht;
+            cot3.innerHTML = nt;
+            cot4.innerHTML = nr;
+            cot5.innerHTML = sn;
+            cot6.innerHTML = tl;
+            cot7.innerHTML = sl;
+            cot8.innerHTML = parseInt(dg).toLocaleString("vi-VN") + " đ";
+            cot9.innerHTML = parseInt(tt.replace(/\./g, "")).toLocaleString("vi-VN") + " đ";
+
+            i++;
+
+            // xóa form sau khi lưu
+            document.querySelector("#modalId form").reset();
+            document.getElementById("txtsn").value = "";
+            document.getElementById("txttt").value = "";
+            document.getElementById("err_nt").innerHTML = "";
+            document.getElementById("err_nr").innerHTML = "";
+            document.getElementById("err_ms").innerHTML = "";
+        }
+    </script>
+
+</body>
+
+</html>
